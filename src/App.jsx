@@ -38,17 +38,6 @@ function ContextLossOverlay() {
   );
 }
 
-/**
- * --- Helper to log camera position ---
- */
-function CameraHelper() {
-  const { camera } = useThree();
-  useFrame(() => {
-    const pos = camera.position;
-    console.log(`[${pos.x.toFixed(2)}, ${pos.y.toFixed(2)}, ${pos.z.toFixed(2)}]`);
-  });
-  return null;
-}
 
 
 /**
@@ -103,8 +92,8 @@ function useInputControls() {
  * --- Player Movement Controller (Fly/Ghost Mode) ---
  */
 const PLAYER_SPEED = 5;
-const MAX_HEIGHT = 2.5; // Approx 170cm in meters
-const MIN_HEIGHT = 2.5; // Set a minimum height to avoid going through the floor
+const MAX_HEIGHT = 3.5; // Approx 170cm in meters
+const MIN_HEIGHT = 1.0; // Set a minimum height to avoid going through the floor
 function PlayerController() {
   const { camera } = useThree();
   const input = useInputControls();
@@ -197,7 +186,6 @@ export default function App() {
         </Suspense>
 
         <PointerLockControls />
-        <CameraHelper />
         <PlayerController />
       </Canvas>
     </div>
